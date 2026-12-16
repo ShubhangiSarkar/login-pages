@@ -1,126 +1,87 @@
+
 <!DOCTYPE html>
-<html lang="en">
+<html>
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
+    <title>Registration Form</title>
     <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
-      <div class="bigbox">
-    
-        <h2>Login Form</h2>
 
-        <div class="u-1">
-    <label>Username<span>**</span></label>
-<input type="text" id="lname" placeholder="enter your name">
-<p id="nq" class="l-1"></p>
-<br><br>
-  <label>password<span>**</span></label>
-<input type="text" id="qname" placeholder="enter your password">
-<p id="nw" class="l-1"></p>
-<br><br>
-</div>
-<center>
-<button onclick="myfunction()">Login</button>  <button onclick="cancel()">cancel</button>
-</center>
-<div class="f-1">
-    <a href="#" onclick="forgot()">Forgot Username/Password?</a>
-    <br>
-    <a href="../registration/index.html">Register Now</a>
+<div class="bigbox">
 
+    <h2>Registration Form</h2>
 
-<div class="social">
-    <a href="https://accounts.google.com">
-        <button>Login with Google</button>
-    </a>
+    <div class="u-1">
 
-    <a href="https://www.facebook.com/login/">
-        <button>Login with Facebook</button>
-    </a>
-</div>
-</div>
-  
+        <label>Full Name</label>
+        <input type="text" id="name" placeholder="Enter your name">
+
+        <br><br>
+
+        <label>Email</label>
+        <input type="email" id="email" placeholder="Enter your email">
+
+        <br><br>
+
+        <label>Username</label>
+        <input type="text" id="username" placeholder="Create username">
+
+        <br><br>
+
+        <label>Password</label>
+        <input type="password" id="password" placeholder="Create password">
+
+        <br><br>
+
     </div>
 
+    <center>
+        <button onclick="register()">Register</button>
+        <button onclick="cancel()">Cancel</button>
+    </center>
 
+    <p id="msg"></p>
 
+    <center>
+        <a href="../login/index.html">Already have an account? Login</a>
+    </center>
 
+</div>
 
+<script>
 
+function register() {
 
+    var name = document.getElementById("name").value;
+    var email = document.getElementById("email").value;
+    var user = document.getElementById("username").value;
+    var pass = document.getElementById("password").value;
 
-    <script>
-
-let username = localStorage.getItem("username") || "Shubhangi";
-let password = localStorage.getItem("password") || "12345";
-
-function myfunction() {
-
-    var user = document.getElementById("lname").value;
-    var pass = document.getElementById("qname").value;
-
-    if (user == "") {
-        document.getElementById("nq").innerHTML = "Enter username!";
-    }
-    else if (pass == "") {
-        document.getElementById("nw").innerHTML = "Enter password!";
-    }
-    else if (user == username && pass == password) {
-        alert("Are you ready to proceed?");
-        window.location.href = "../home page/index.html";
+    if(name == "" || email == "" || user == "" || pass == "") {
+        document.getElementById("msg").innerHTML = "Please fill all fields!";
     }
     else {
-        document.getElementById("nq").innerHTML = "Invalid username or password!";
+
+        localStorage.setItem("username", user);
+        localStorage.setItem("password", pass);
+
+        alert("Registration Successful!");
+
+        window.location.href = "../home page/index.html";
     }
 }
 
 function cancel() {
 
-    document.getElementById("lname").value = "";
-    document.getElementById("qname").value = "";
+    document.getElementById("name").value = "";
+    document.getElementById("email").value = "";
+    document.getElementById("username").value = "";
+    document.getElementById("password").value = "";
 
-    document.getElementById("nq").innerHTML = "";
-    document.getElementById("nw").innerHTML = "";
+    document.getElementById("msg").innerHTML = "";
 }
 
-
-
-
-
-function forgot() {
-
-    var newuser = prompt("Enter your new username:");
-
-    if (newuser == null || newuser.trim() == "") {
-        alert("Username cannot be empty!");
-        return;
-    }
-
-    var newpass = prompt("Enter your new password:");
-
-    if (newpass == null || newpass.trim() == "") {
-        alert("Password cannot be empty!");
-        return;
-    }
-
-    username = newuser;
-    password = newpass;
-
-    localStorage.setItem("username", username);
-    localStorage.setItem("password", password);
-
-    alert("Username and Password changed successfully!");
-}
-    </script>
-
-
-
-
-
-
-
-
+</script>
 
 </body>
 </html>
