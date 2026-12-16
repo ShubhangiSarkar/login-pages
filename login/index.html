@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+      <div class="bigbox">
+    
+        <h2>Login Form</h2>
+
+        <div class="u-1">
+    <label>Username<span>**</span></label>
+<input type="text" id="lname" placeholder="enter your name">
+<p id="nq" class="l-1"></p>
+<br><br>
+  <label>password<span>**</span></label>
+<input type="text" id="qname" placeholder="enter your password">
+<p id="nw" class="l-1"></p>
+<br><br>
+</div>
+<center>
+<button onclick="myfunction()">Login</button>  <button onclick="cancel()">cancel</button>
+</center>
+<div class="f-1">
+    <a href="#" onclick="forgot()">Forgot Username/Password?</a>
+    <br>
+    <a href="../registration/index.html">Register Now</a>
+
+
+<div class="social">
+    <a href="https://accounts.google.com">
+        <button>Login with Google</button>
+    </a>
+
+    <a href="https://www.facebook.com/login/">
+        <button>Login with Facebook</button>
+    </a>
+</div>
+</div>
+  
+    </div>
+
+
+
+
+
+
+
+
+    <script>
+
+let username = localStorage.getItem("username") || "Shubhangi";
+let password = localStorage.getItem("password") || "12345";
+
+function myfunction() {
+
+    var user = document.getElementById("lname").value;
+    var pass = document.getElementById("qname").value;
+
+    if (user == "") {
+        document.getElementById("nq").innerHTML = "Enter username!";
+    }
+    else if (pass == "") {
+        document.getElementById("nw").innerHTML = "Enter password!";
+    }
+    else if (user == username && pass == password) {
+        alert("Are you ready to proceed?");
+        window.location.href = "../home page/index.html";
+    }
+    else {
+        document.getElementById("nq").innerHTML = "Invalid username or password!";
+    }
+}
+
+function cancel() {
+
+    document.getElementById("lname").value = "";
+    document.getElementById("qname").value = "";
+
+    document.getElementById("nq").innerHTML = "";
+    document.getElementById("nw").innerHTML = "";
+}
+
+
+
+
+
+function forgot() {
+
+    var newuser = prompt("Enter your new username:");
+
+    if (newuser == null || newuser.trim() == "") {
+        alert("Username cannot be empty!");
+        return;
+    }
+
+    var newpass = prompt("Enter your new password:");
+
+    if (newpass == null || newpass.trim() == "") {
+        alert("Password cannot be empty!");
+        return;
+    }
+
+    username = newuser;
+    password = newpass;
+
+    localStorage.setItem("username", username);
+    localStorage.setItem("password", password);
+
+    alert("Username and Password changed successfully!");
+}
+    </script>
+
+
+
+
+
+
+
+
+
+</body>
+</html>
